@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "941971822367",
+    "project_id": "snapx-f08d8",
+    "storage_bucket": "snapx-f08d8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:941971822367:android:df0a3bdff99901514cc22a",
+        "android_client_info": {
+          "package_name": "com.snapx.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCWKzyF5u7JHSoOz1-Vhl_KvZZJQnkuPLg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
