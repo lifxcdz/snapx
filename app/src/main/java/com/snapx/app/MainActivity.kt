@@ -70,6 +70,7 @@ class MainActivity : ComponentActivity() {
         var lens by remember { mutableStateOf(Lens.DOG) }
         var front by remember { mutableStateOf(true) }
         var torch by remember { mutableStateOf(false) }
+        var social by remember { mutableStateOf(false) }
         var zoom by remember { mutableFloatStateOf(0f) }
         val preview = remember {
             PreviewView(this).apply { implementationMode = PreviewView.ImplementationMode.COMPATIBLE }
@@ -117,6 +118,7 @@ class MainActivity : ComponentActivity() {
                     controller.enableTorch(torch)
                 }
                 Chip("Balik kamera", false) { flip() }
+                Chip("Teman", false) { social = true }
             }
 
             Column(
@@ -133,6 +135,7 @@ class MainActivity : ComponentActivity() {
                     Lens.entries.forEach { Chip(it.title, it == lens) { lens = it } }
                 }
             }
+            if (social) SocialScreen { social = false }
         }
     }
 

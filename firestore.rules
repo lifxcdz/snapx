@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function me(uid) { return signedIn() && request.auth.uid == uid; }
+    function nameOf(uid) { return get(/databases/$(db)/documents/users/$(uid)).data.username; }
+    function requested(to, from) { return exists(/databases/$(db)/documents/users/$(to)/requests/$(from)); }
+
+    match /usernames/{name} {
+      allow get: if signedIn();
+      allow create: if me(request.resource.data.uid) && name.matches('[a-z0-9_]{3,20}')
+        && getAfter(/databases/$(db)/documents/users/$(request.auth.uid)).data.username == name;
+    }
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create: if me(uid) && request.resource.data.keys().hasOnly(['username'])
+        && getAfter(/databases/$(db)/documents/usernames/$(request.resource.data.username)).data.uid == uid;
+
+      match /requests/{from} {
+        allow read: if me(uid) || me(from);
+        allow create: if me(from) && uid != from
+          && request.resource.data.keys().hasOnly(['username'])
+          && request.resource.data.username == nameOf(from);
+        allow delete: if me(uid) || me(from);
+      }
+      match /friends/{friend} {
+        allow read: if me(uid);
+        allow create: if request.resource.data.keys().hasOnly(['username'])
+          && request.resource.data.username == nameOf(friend)
+          && ((me(uid) && requested(uid, friend)) || (me(friend) && requested(friend, uid)));
+        allow delete: if me(uid) || me(friend);
+      }
+    }
+  }
+}
