@@ -34,4 +34,5 @@ dependencies {
     implementation("androidx.camera:camera-view:$camera")
     implementation("androidx.camera:camera-mlkit-vision:$camera")
     implementation("com.google.mlkit:face-detection:16.1.7")
+    implementation("com.google.guava:guava:33.3.1-android") // ListenableFuture untuk CameraX
 }
